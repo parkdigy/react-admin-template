@@ -49,7 +49,7 @@
     "@pdg/formatting": "^1.0.10",
     "@pdg/korean": "^1.0.4",
     "@pdg/react-admin-layout": "^2.0.0",
-    "@pdg/react-component": "^2.0.0",
+    "@pdg/react-component": "^2.0.1",
     "@pdg/react-dialog": "^2.0.0",
     "@pdg/react-form": "^2.0.1",
     "@pdg/react-hook": "^2.0.25",
