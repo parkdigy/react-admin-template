@@ -209,7 +209,7 @@ const RootLayout = withErrorBoundary(() => {
                     <p style={{ marginTop: 10 }}>서버에 연결 중 오류가 발생했습니다.</p>
                     <p>잠시 후 재시도 해주세요.</p>
                     <MuiButton variant='outlined' size='small' sx={{ mt: 1 }} onClick={() => setError(false)}>
-                      <MuiTypography fontSize='inherit'>재시도</MuiTypography>
+                      <MuiTypography>재시도</MuiTypography>
                     </MuiButton>
                   </MuiBox>
                 </MuiBox>

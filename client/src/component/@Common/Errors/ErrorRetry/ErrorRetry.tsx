@@ -39,7 +39,7 @@ const ErrorRetry = ({ error, onRetry }: Props) => {
         <p>잠시 후 재시도 해주세요.</p>
         {onRetry && (
           <MuiButton variant='outlined' size='small' sx={{ mt: 1 }} onClick={onRetry}>
-            <MuiTypography fontSize='inherit'>재시도</MuiTypography>
+            <MuiTypography>재시도</MuiTypography>
           </MuiButton>
         )}
       </MuiBox>

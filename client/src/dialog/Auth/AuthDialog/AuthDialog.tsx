@@ -4,6 +4,7 @@
  * ******************************************************************************************************************/
 
 import { type AuthDialogProps as Props } from './AuthDialog.types';
+import { MuiBox, MuiStack } from '@ccomp';
 
 const AuthDialog = ({ intro, color, onShow, onClose, onSuccess, onFail }: Props) => {
   /********************************************************************************************************************
@@ -59,9 +60,9 @@ const AuthDialog = ({ intro, color, onShow, onClose, onSuccess, onFail }: Props)
       titleIcon='lock'
       title='계정 인증'
       content={
-        <MuiGrid container spacing={2} direction='column' sx={{ mt: 0.5, minWidth: 300 }}>
-          <MuiGrid style={{ textAlign: 'center' }}>{intro}</MuiGrid>
-          <MuiGrid>
+        <MuiStack spacing={2} sx={{ mt: 0.5, minWidth: 300 }}>
+          <MuiBox style={{ textAlign: 'center' }}>{intro}</MuiBox>
+          <MuiBox>
             <Form sx={{ mt: 2 }} color={color} onSubmit={handleSubmit}>
               <FormBody>
                 <FormRow>
@@ -85,8 +86,8 @@ const AuthDialog = ({ intro, color, onShow, onClose, onSuccess, onFail }: Props)
                 </FormRow>
               </FormFooter>
             </Form>
-          </MuiGrid>
-        </MuiGrid>
+          </MuiBox>
+        </MuiStack>
       }
       onShow={onShow}
       onClose={handleClose}
