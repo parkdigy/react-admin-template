@@ -39,4 +39,6 @@ module.exports = {
   TProps: ['@pdg/react-component', 'PTextProps'],
   WonText: ['@pdg/react-component', 'PWonText'],
   WonTextProps: ['@pdg/react-component', 'PWonTextProps'],
+  Grid: ['@pdg/react-component', 'PGrid'],
+  GridProps: ['@pdg/react-component', 'PGridProps'],
 };

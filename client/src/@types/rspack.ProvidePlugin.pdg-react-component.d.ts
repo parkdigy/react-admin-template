@@ -41,6 +41,8 @@ declare global {
   type TProps = PdgReactComponent.PTextProps;
   const WonText: typeof PdgReactComponent.PWonText;
   type WonTextProps = PdgReactComponent.PWonTextProps;
+  const Grid: typeof PdgReactComponent.PGrid;
+  type GridProps = PdgReactComponent.PGridProps;
 }
 
 export {};

@@ -19,6 +19,7 @@ import {
   PTelText,
   PText,
   PWonText,
+  PGrid,
 } from '@pdg/react-component';
 
 export const Box = PBox;
@@ -41,3 +42,4 @@ export const Stack = PStack;
 export const TelText = PTelText;
 export const T = PText;
 export const WonText = PWonText;
+export const Grid = PGrid;
