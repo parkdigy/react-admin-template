@@ -2,6 +2,38 @@ import { ThemeProvider, CssBaseline, createTheme, type LinkProps } from '@mui/ma
 import LinkBehavior from './LinkBehavior';
 
 let theme = createTheme({
+  palette: {
+    primary: {
+      main: '#2a85ff',
+      dark: '#0069f6',
+      light: '#4996ff',
+    },
+    secondary: {
+      main: '#8c62ff',
+      dark: '#704acc',
+      light: '#a784ff',
+    },
+    error: {
+      main: '#d32f2f',
+      dark: '#c62828',
+      light: '#ef5350',
+    },
+    warning: {
+      main: '#fb732c',
+      dark: '#cc5c24',
+      light: '#fc8f56',
+    },
+    info: {
+      main: '#0288d1',
+      dark: '#01579b',
+      light: '#03a9f4',
+    },
+    success: {
+      main: '#2e7d32',
+      dark: '#1b5e20',
+      light: '#4caf50',
+    },
+  },
   typography: {
     fontFamily: ['Pretendard', 'Apple Gothic', 'Dotum', 'sans-serif'].join(','),
     fontSize: 12,
