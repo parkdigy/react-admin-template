@@ -95,7 +95,7 @@ module.exports = {
   },
   plugins: [
     new MyProvidePlugin(),
-    new rspack.CssExtractRspackPlugin({ filename: 'css/[name].[contenthash].css' }),
+    new rspack.CssExtractRspackPlugin({ filename: isProduction ? 'css/[name].[contenthash].css' : 'css/[name].css' }),
     new rspack.HtmlRspackPlugin({ template: './public/index.html' }),
     new AppHtmlPlugin(),
     new rspack.CopyRspackPlugin({ patterns: [{ from: './public/robots.txt' }] }),
