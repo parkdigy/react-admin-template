@@ -1,6 +1,7 @@
 import * as PdgReactComponent from '@pdg/react-component';
 
 declare global {
+  type ResponsiveValue<Value> = PdgReactComponent.PResponsiveValue<Value>;
   const Box: typeof PdgReactComponent.PBox;
   type BoxProps = PdgReactComponent.PBoxProps;
   const BusinessNoText: typeof PdgReactComponent.PBusinessNoText;
