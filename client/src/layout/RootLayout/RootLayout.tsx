@@ -13,6 +13,7 @@ import { SnackbarProvider } from 'notistack';
 import { type AppAuthInfo, AppContextProvider } from '@context';
 import { ThemeBase } from '../../theme';
 import { useErrorBoundary, withErrorBoundary } from 'react-use-error-boundary';
+import RootLayoutDialogCloser from './RootLayoutDialogCloser';
 import RootLayoutAppInitializer from './RootLayoutAppInitializer';
 import CardLayout from '../CardLayout';
 import DefaultLayout from '../DefaultLayout';
@@ -187,6 +188,7 @@ const RootLayout = withErrorBoundary(() => {
           <DialogContextProvider>
             <SnackbarProvider>
               <RootLoading />
+              <RootLayoutDialogCloser />
               <RootLayoutAppInitializer />
 
               {error ? (
