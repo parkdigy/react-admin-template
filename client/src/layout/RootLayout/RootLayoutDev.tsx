@@ -19,7 +19,8 @@ export const RootLayoutDev = ({}: Props) => {
         </div>
         <div
           style={{
-            position: 'absolute',
+            position: 'fixed',
+            zIndex: 1201,
             right: 7,
             bottom: 5,
             backgroundColor: screenSize.isExactXs
