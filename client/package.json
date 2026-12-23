@@ -51,7 +51,7 @@
     "@pdg/react-admin-layout": "^2.0.0",
     "@pdg/react-component": "^2.0.3",
     "@pdg/react-dialog": "^2.0.2",
-    "@pdg/react-form": "^2.0.3",
+    "@pdg/react-form": "^2.0.4",
     "@pdg/react-hook": "^2.0.25",
     "@pdg/react-mui": "^1.0.3",
     "@pdg/react-table": "^2.0.2",
