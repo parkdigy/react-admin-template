@@ -4,6 +4,7 @@ interface Props {}
 
 export const RootLayoutDev = ({}: Props) => {
   const breakpoint = useBreakpoint();
+  const screenSize = useScreenSize();
 
   return (
     env.isLocal && (
@@ -21,18 +22,17 @@ export const RootLayoutDev = ({}: Props) => {
             position: 'absolute',
             right: 7,
             bottom: 5,
-            backgroundColor:
-              breakpoint === 'xs'
-                ? '#9C27B0'
-                : breakpoint === 'sm'
-                  ? '#1E88E5'
-                  : breakpoint === 'md'
-                    ? '#FF5722'
-                    : breakpoint === 'lg'
-                      ? '#43A047'
-                      : breakpoint === 'xl'
-                        ? '#e70000'
-                        : '#000',
+            backgroundColor: screenSize.isExactXs
+              ? '#9C27B0'
+              : screenSize.isExactSm
+                ? '#1E88E5'
+                : screenSize.isExactMd
+                  ? '#FF5722'
+                  : screenSize.isExactLg
+                    ? '#43A047'
+                    : screenSize.isExactXl
+                      ? '#e70000'
+                      : '#000',
             color: '#fff',
             fontWeight: 'bold',
             padding: '0 7px',
