@@ -1,74 +1,83 @@
 import { useMediaQuery } from 'usehooks-ts';
+import { breakpointValues } from './breakpoints';
+
+const minWidth = (value: number) => `(min-width: ${value}px)`;
+const maxWidth = (value: number) => `(max-width: ${value}px)`;
+// MUI의 기본 breakpoint step(5)과 동일하게 다음 구간 직전까지 적용한다.
+const before = (value: number) => value - 0.05;
 
 const mediaQuery = {
-  minXsMin: '(min-width: 540px)',
-  minXsMax: '(min-width: 575px)',
-  maxXsMin: '(max-width: 540px)',
-  maxXsMax: '(max-width: 575px)',
-  minSmMin: '(min-width: 620px)',
-  minSmMax: '(min-width: 767px)',
-  maxSmMin: '(max-width: 620px)',
-  maxSmMax: '(max-width: 767px)',
-  minMdMin: '(min-width: 768px)',
-  minMdMax: '(min-width: 993px)',
-  maxMdMin: '(max-width: 768px)',
-  maxMdMax: '(max-width: 993px)',
-  minLgMin: '(min-width: 992px)',
-  minLgMax: '(min-width: 1201px)',
-  maxLgMin: '(max-width: 992px)',
-  maxLgMax: '(max-width: 1201px)',
-  minMax: '(min-width: 1301px)',
-  maxMax: '(max-width: 1301px)',
+  minXsMin: minWidth(breakpointValues.xs),
+  minXsMax: minWidth(before(breakpointValues.sm)),
+  maxXsMin: maxWidth(breakpointValues.xs),
+  maxXsMax: maxWidth(before(breakpointValues.sm)),
+  minSmMin: minWidth(breakpointValues.sm),
+  minSmMax: minWidth(before(breakpointValues.md)),
+  maxSmMin: maxWidth(breakpointValues.sm),
+  maxSmMax: maxWidth(before(breakpointValues.md)),
+  minMdMin: minWidth(breakpointValues.md),
+  minMdMax: minWidth(before(breakpointValues.lg)),
+  maxMdMin: maxWidth(breakpointValues.md),
+  maxMdMax: maxWidth(before(breakpointValues.lg)),
+  minLgMin: minWidth(breakpointValues.lg),
+  minLgMax: minWidth(before(breakpointValues.xl)),
+  maxLgMin: maxWidth(breakpointValues.lg),
+  maxLgMax: maxWidth(before(breakpointValues.xl)),
+  minMax: minWidth(breakpointValues.xl),
+  maxMax: maxWidth(breakpointValues.xl),
 } as const;
 
 export default mediaQuery;
 
 export const useScreenSize = () => {
-  const isXxs = useMediaQuery('(max-width: 360px)');
-  const isXs = useMediaQuery('(max-width: 540px)');
-  const isSm = useMediaQuery('(max-width: 620px)');
-  const isMd = useMediaQuery('(max-width: 992px)');
-  const isLg = useMediaQuery('(max-width: 1200px)');
-  const isMax = useMediaQuery('(min-width: 1301px)');
+  const isXs = useMediaQuery(maxWidth(before(breakpointValues.sm)));
+  const isSm = useMediaQuery(maxWidth(before(breakpointValues.md)));
+  const isMd = useMediaQuery(maxWidth(before(breakpointValues.lg)));
+  const isLg = useMediaQuery(maxWidth(before(breakpointValues.xl)));
+  const isXl = useMediaQuery(maxWidth(before(breakpointValues.xxl)));
+  const isXxl = useMediaQuery(minWidth(breakpointValues.xxl));
+  const isMax = useMediaQuery(minWidth(breakpointValues.xl));
 
   return useMemo(() => {
-    function screenValue(xxs: any, xs?: any, sm?: any, md?: any, lg?: any, max?: any) {
-      const resultXxs = xxs;
-      const resultXs = ifUndefined(xs, xxs);
-      const resultSm = ifUndefined(sm, resultXs);
+    function screenValue(xs: any, sm?: any, md?: any, lg?: any, max?: any, xxl?: any) {
+      const resultSm = ifUndefined(sm, xs);
       const resultMd = ifUndefined(md, resultSm);
       const resultLg = ifUndefined(lg, resultMd);
       const resultMax = ifUndefined(max, resultLg);
+      const resultXxl = ifUndefined(xxl, resultMax);
 
-      if (isXxs) return resultXxs;
-      if (isXs) return resultXs;
+      if (isXs) return xs;
       if (isSm) return resultSm;
       if (isMd) return resultMd;
       if (isLg) return resultLg;
-      return resultMax;
+      if (isXl) return resultMax;
+      return resultXxl;
     }
 
-    const isExactXxs = isXxs;
-    const isExactXs = !isXxs && isXs;
-    const isExactSm = !isXxs && !isXs && isSm;
-    const isExactMd = !isXxs && !isXs && !isSm && isMd;
-    const isExactLg = !isXxs && !isXs && !isSm && !isMd && isLg;
-    const isExactMax = !isXxs && !isXs && !isSm && !isMd && !isLg && isMax;
+    const isExactXs = isXs;
+    const isExactSm = !isXs && isSm;
+    const isExactMd = !isXs && !isSm && isMd;
+    const isExactLg = !isXs && !isSm && !isMd && isLg;
+    const isExactMax = !isXs && !isSm && !isMd && !isLg && isMax;
+    const isExactXl = isMax && isXl;
+    const isExactXxl = isXxl;
 
     return {
       screenValue,
-      isXxs,
       isXs,
       isSm,
       isMd,
       isLg,
+      isXl,
+      isXxl,
       isMax,
-      isExactXxs,
       isExactXs,
       isExactSm,
       isExactMd,
       isExactLg,
+      isExactXl,
+      isExactXxl,
       isExactMax,
     };
-  }, [isXxs, isXs, isSm, isMd, isLg, isMax]);
+  }, [isXs, isSm, isMd, isLg, isXl, isXxl, isMax]);
 };

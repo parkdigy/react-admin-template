@@ -1,7 +1,17 @@
 import { ThemeProvider, CssBaseline, createTheme, type LinkProps } from '@mui/material';
 import LinkBehavior from './LinkBehavior';
+import { breakpointValues } from '../global/mediaQuery/breakpoints';
+
+declare module '@mui/material/styles' {
+  interface BreakpointOverrides {
+    xxl: true;
+  }
+}
 
 let theme = createTheme({
+  breakpoints: {
+    values: breakpointValues,
+  },
   palette: {
     primary: {
       main: '#2a85ff',
