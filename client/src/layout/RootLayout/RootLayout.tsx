@@ -19,6 +19,7 @@ import CardLayout from '../CardLayout';
 import DefaultLayout from '../DefaultLayout';
 import { RootLoading } from './RootLoading';
 import '../../sass/index.scss';
+import RootLayoutDev from './RootLayoutDev';
 
 FormTextEditor.apiKey = '[your-api-key]';
 FormTextEditor.onOpenWindow = () => {
@@ -188,6 +189,7 @@ const RootLayout = withErrorBoundary(() => {
           <DialogContextProvider>
             <SnackbarProvider>
               <RootLoading />
+              <RootLayoutDev />
               <RootLayoutDialogCloser />
               <RootLayoutAppInitializer />
 
