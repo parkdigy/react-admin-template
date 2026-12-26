@@ -48,7 +48,7 @@
     "@pdg/eslint-plugin-react-hook": "^1.0.5",
     "@pdg/formatting": "^1.0.10",
     "@pdg/korean": "^1.0.4",
-    "@pdg/react-admin-layout": "^2.0.0",
+    "@pdg/react-admin-layout": "^2.0.1",
     "@pdg/react-component": "^2.0.3",
     "@pdg/react-dialog": "^2.0.4",
     "@pdg/react-form": "^2.0.7",
