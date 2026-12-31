@@ -14,6 +14,16 @@ declare global {
   type InfoTableItems<T extends InfoTableInfo = InfoTableInfo> = PdgReactTable.PInfoTableItems<T>;
   type InfoTableCols = PdgReactTable.PInfoTableCols;
 
+  // SearchList
+  const SearchList: typeof PdgReactTable.PSearchList;
+  type SearchListProps<T extends TableItem = TableItem> = PdgReactTable.PSearchListProps<T>;
+  type SearchListCommands<T extends TableItem = TableItem> = PdgReactTable.PSearchListCommands<T>;
+  type SearchListSearchInfo = PdgReactTable.PSearchListSearchInfo;
+  type SearchListPaging = PdgReactTable.PSearchListPaging;
+  type SearchListItem = PdgReactTable.PSearchListItem;
+  type SearchListData<T extends TableItem = TableItem> = PdgReactTable.PSearchListData<T>;
+  type SearchListSearchProps = PdgReactTable.PSearchListSearchProps;
+
   // SearchTable
   const SearchTable: typeof PdgReactTable.PSearchTable;
   type SearchTableProps<T extends TableItem = TableItem> = PdgReactTable.PSearchTableProps<T>;

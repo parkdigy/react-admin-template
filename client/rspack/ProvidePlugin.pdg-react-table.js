@@ -12,6 +12,16 @@ module.exports = {
   InfoTableItems: ['@pdg/react-table', 'PInfoTableItems'],
   InfoTableCols: ['@pdg/react-table', 'PInfoTableCols'],
 
+  // SearchList
+  SearchList: ['@pdg/react-table', 'PSearchList'],
+  SearchListProps: ['@pdg/react-table', 'PSearchListProps'],
+  SearchListCommands: ['@pdg/react-table', 'PSearchListCommands'],
+  SearchListSearchInfo: ['@pdg/react-table', 'PSearchListSearchInfo'],
+  SearchListPaging: ['@pdg/react-table', 'PSearchListPaging'],
+  SearchListItem: ['@pdg/react-table', 'PSearchListItem'],
+  SearchListData: ['@pdg/react-table', 'PSearchListData'],
+  SearchListSearchProps: ['@pdg/react-table', 'PSearchListSearchProps'],
+
   // SearchTable
   SearchTable: ['@pdg/react-table', 'PSearchTable'],
   SearchTableProps: ['@pdg/react-table', 'PSearchTableProps'],
