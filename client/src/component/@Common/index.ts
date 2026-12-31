@@ -3,6 +3,7 @@ export * from './@pdg';
 export * from './Buttons';
 export * from './Dividers';
 export * from './Errors';
+export * from './HashSearchList';
 export * from './HashSearchTable';
 export * from './Loadings';
 export * from './Texts';

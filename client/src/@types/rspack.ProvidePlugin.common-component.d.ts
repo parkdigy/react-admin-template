@@ -21,6 +21,11 @@ declare global {
   const ErrorRetry: typeof import('../component/@Common/index.ts').ErrorRetry;
   type ErrorRetryProps = import('../component/@Common/index.ts').ErrorRetryProps;
 
+  // HashSearchList
+  const HashSearchList: typeof import('../component/@Common/index.ts').HashSearchList;
+  type HashSearchListProps<T extends TableItem = TableItem> =
+    import('../component/@Common/index.ts').HashSearchListProps<T>;
+
   // HashSearchTable
   const HashSearchTable: typeof import('../component/@Common/index.ts').HashSearchTable;
   type HashSearchTableProps<T extends TableItem = TableItem> =

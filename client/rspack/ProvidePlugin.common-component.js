@@ -24,6 +24,9 @@ module.exports = {
   ErrorBoundary: [path.resolve(__dirname, '../src/component/@Common/Errors/ErrorBoundary/index.ts'), 'default'],
   ErrorRetry: [path.resolve(__dirname, '../src/component/@Common/Errors/ErrorRetry/index.ts'), 'default'],
 
+  // HashSearchList
+  HashSearchList: [path.resolve(__dirname, '../src/component/@Common/HashSearchList/index.ts'), 'default'],
+
   // HashSearchTable
   HashSearchTable: [path.resolve(__dirname, '../src/component/@Common/HashSearchTable/index.ts'), 'default'],
 
